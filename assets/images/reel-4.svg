@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#210d14"/>
+      <stop offset="50%" stop-color="#140a10"/>
+      <stop offset="100%" stop-color="#08090c"/>
+    </linearGradient>
+    <radialGradient id="spot4" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="450" height="600" fill="url(#bg4)"/>
+  <circle cx="225" cy="230" r="180" fill="url(#spot4)"/>
+  <!-- Interlocking human connection rings -->
+  <circle cx="190" cy="230" r="60" fill="none" stroke="#f43f5e" stroke-width="3"/>
+  <circle cx="260" cy="230" r="60" fill="none" stroke="#fb7185" stroke-width="3"/>
+  <text x="40" y="460" font-family="'Syne', sans-serif" font-weight="800" font-size="28" fill="#ffffff">PARADOX OF CHOICE IN</text>
+  <text x="40" y="500" font-family="'Syne', sans-serif" font-weight="800" font-size="32" fill="#fb7185">MODERN DATING</text>
+  <text x="40" y="540" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" fill="#94a3b8">@kaivalyaspeaks • VIRAL PERSPECTIVES</text>
+</svg>
