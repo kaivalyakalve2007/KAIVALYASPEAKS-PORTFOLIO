@@ -231,11 +231,212 @@
     });
   }
 
+  const SKETCHES_DATA = [
+    { src: 'sketches/sketch-01.jpg', title: 'Bansuri Krishna', medium: 'Ink & Graphite on Paper', layout: 'portrait', row: 'top' },
+    { src: 'sketches/sketch-02.jpg', title: 'Classical Portrait Study', medium: 'Charcoal & Graphite', layout: 'portrait', row: 'top' },
+    { src: 'sketches/sketch-03.jpg', title: 'Devotional Smile', medium: 'Graphite & Charcoal Portrait', layout: 'portrait', row: 'top' },
+    { src: 'sketches/sketch-04.jpg', title: 'Shaheed Bhagat Singh', medium: 'Ink Cross-Hatching', layout: 'portrait', row: 'top' },
+    { src: 'sketches/sketch-05.jpg', title: 'Chhatrapati Shivaji Maharaj', medium: 'Graphite & Charcoal Commission', layout: 'portrait', row: 'top' },
+    { src: 'sketches/sketch-06.jpg', title: 'Dual Swans', medium: 'Charcoal & White Gel Ink', layout: 'landscape', row: 'mid' },
+    { src: 'sketches/sketch-07.jpg', title: 'Shiva', medium: 'Fine Liner Ink Sketch', layout: 'portrait', row: 'mid' },
+    { src: 'sketches/sketch-08.jpg', title: 'Sri Raghavendra Swamy', medium: 'Framed Graphite Commission', layout: 'featured', row: 'mid' },
+    { src: 'sketches/sketch-09.jpg', title: 'Noir Silhouette', medium: 'White Charcoal on Black Paper', layout: 'portrait', row: 'mid', darkMat: true },
+    { src: 'sketches/sketch-10.jpg', title: 'Gaze', medium: 'Hyper-Real Graphite Study', layout: 'landscape', row: 'mid' },
+    { src: 'sketches/sketch-11.jpg', title: 'Radiant Portrait', medium: 'Graphite Pencil on Paper', layout: 'portrait', row: 'bottom' },
+    { src: 'sketches/sketch-12.jpg', title: 'Shadow & Light', medium: 'Soft Charcoal Shade Study', layout: 'portrait', row: 'bottom' },
+    { src: 'sketches/sketch-13.jpg', title: 'Warmth in Monochrome', medium: 'High-Contrast Graphite', layout: 'portrait', row: 'bottom' },
+    { src: 'sketches/sketch-14.jpg', title: 'Hat Warrior', medium: 'Dynamic Ink Sketch', layout: 'portrait', row: 'bottom' }
+  ];
+
+  function initSketchesGallery() {
+    const modal = document.getElementById('sketches-gallery-modal');
+    const wall = document.getElementById('sketches-wall');
+    const counter = document.getElementById('sketches-counter');
+    const closeBtn = document.getElementById('sketches-close-btn');
+    const exploreBtn = document.getElementById('sketches-explore-btn');
+    const focusStage = document.getElementById('sketch-focus-stage');
+    const focusImg = document.getElementById('sketch-focus-img');
+    const focusIndex = document.getElementById('sketch-focus-index');
+    const focusTitle = document.getElementById('sketch-focus-title');
+    const focusMedium = document.getElementById('sketch-focus-medium');
+    const focusClose = document.getElementById('sketch-focus-close');
+    const focusBack = document.getElementById('sketch-focus-back');
+    const focusPrev = document.getElementById('sketch-focus-prev');
+    const focusNext = document.getElementById('sketch-focus-next');
+    const triggers = document.querySelectorAll('[data-open-sketches]');
+
+    if (!modal || !wall || !triggers.length) return;
+
+    const total = SKETCHES_DATA.length;
+    const formatNum = (idx) => `${String(idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+    let activeIndex = 0;
+
+    const rows = {
+      top: document.createElement('div'),
+      mid: document.createElement('div'),
+      bottom: document.createElement('div')
+    };
+    rows.top.className = 'sketches-row sketches-row--top';
+    rows.mid.className = 'sketches-row sketches-row--mid';
+    rows.bottom.className = 'sketches-row sketches-row--bottom';
+
+    SKETCHES_DATA.forEach((item, index) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = `sketch-frame-card sketch-frame-card--${item.layout}${item.darkMat ? ' sketch-frame-card--dark-mat' : ''}`;
+      card.style.setProperty('--stagger', String(index));
+      card.setAttribute('aria-label', `View ${item.title} (${index + 1} of ${total})`);
+
+      const mat = document.createElement('div');
+      mat.className = 'sketch-frame-mat';
+
+      const img = document.createElement('img');
+      img.src = item.src;
+      img.alt = `${item.title} — ${item.medium}`;
+      img.loading = 'lazy';
+
+      const dot = document.createElement('span');
+      dot.className = 'sketch-frame-dot';
+      dot.setAttribute('aria-hidden', 'true');
+
+      const overlay = document.createElement('div');
+      overlay.className = 'sketch-frame-overlay';
+
+      const titleEl = document.createElement('span');
+      titleEl.className = 'sketch-frame-title';
+      titleEl.textContent = item.title;
+
+      const subEl = document.createElement('span');
+      subEl.className = 'sketch-frame-sub';
+      subEl.textContent = item.medium;
+
+      overlay.append(titleEl, subEl);
+      mat.append(img, overlay);
+      card.append(mat, dot);
+
+      card.addEventListener('mousemove', (event) => {
+        const rect = card.getBoundingClientRect();
+        const xPct = ((event.clientX - rect.left) / rect.width) * 100;
+        const yPct = ((event.clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty('--mx', `${xPct.toFixed(1)}%`);
+        card.style.setProperty('--my', `${yPct.toFixed(1)}%`);
+      });
+
+      const updateCounter = () => {
+        if (counter) counter.textContent = formatNum(index);
+      };
+      card.addEventListener('mouseenter', updateCounter);
+      card.addEventListener('focus', updateCounter);
+      card.addEventListener('click', () => openFocus(index));
+
+      rows[item.row].appendChild(card);
+    });
+
+    wall.append(rows.top, rows.mid, rows.bottom);
+
+    function showSketch(index) {
+      activeIndex = (index + total) % total;
+      const item = SKETCHES_DATA[activeIndex];
+      const label = formatNum(activeIndex);
+      if (focusImg) {
+        focusImg.src = item.src;
+        focusImg.alt = `${item.title} — ${item.medium}`;
+      }
+      if (focusIndex) focusIndex.textContent = label;
+      if (focusTitle) focusTitle.textContent = item.title;
+      if (focusMedium) focusMedium.textContent = item.medium;
+      if (counter) counter.textContent = label;
+    }
+
+    function openFocus(index) {
+      showSketch(index);
+      modal.classList.add('is-focused');
+      if (focusStage) focusStage.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeFocus() {
+      modal.classList.remove('is-focused');
+      if (focusStage) focusStage.setAttribute('aria-hidden', 'true');
+    }
+
+    function openGallery() {
+      closeFocus();
+      if (counter) counter.textContent = formatNum(0);
+      modal.scrollTop = 0;
+      modal.classList.remove('is-open');
+      void modal.offsetWidth;
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('sketches-open');
+    }
+
+    function closeGallery() {
+      closeFocus();
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('sketches-open');
+    }
+
+    triggers.forEach((trigger) => {
+      trigger.addEventListener('click', (event) => {
+        event.preventDefault();
+        openGallery();
+      });
+      trigger.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openGallery();
+        }
+      });
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeGallery);
+    if (exploreBtn) exploreBtn.addEventListener('click', () => openFocus(0));
+    if (focusClose) focusClose.addEventListener('click', closeFocus);
+    if (focusBack) focusBack.addEventListener('click', closeFocus);
+    if (focusPrev) focusPrev.addEventListener('click', () => showSketch(activeIndex - 1));
+    if (focusNext) focusNext.addEventListener('click', () => showSketch(activeIndex + 1));
+
+    if (focusStage) {
+      focusStage.addEventListener('click', (event) => {
+        if (!event.target.closest('.sketch-focus-frame, .sketch-focus-nav, .sketch-focus-close')) {
+          closeFocus();
+        }
+      });
+
+      let touchStartX = 0;
+      focusStage.addEventListener('touchstart', (event) => {
+        touchStartX = event.changedTouches[0].clientX;
+      }, { passive: true });
+      focusStage.addEventListener('touchend', (event) => {
+        const deltaX = event.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(deltaX) > 48) {
+          showSketch(deltaX > 0 ? activeIndex - 1 : activeIndex + 1);
+        }
+      }, { passive: true });
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (!modal.classList.contains('is-open')) return;
+      if (event.key === 'Escape') {
+        if (modal.classList.contains('is-focused')) {
+          closeFocus();
+        } else {
+          closeGallery();
+        }
+      } else if (modal.classList.contains('is-focused')) {
+        if (event.key === 'ArrowLeft') showSketch(activeIndex - 1);
+        if (event.key === 'ArrowRight') showSketch(activeIndex + 1);
+      }
+    });
+  }
+
   window.addEventListener('scroll', updateScrollProgress, { passive: true });
   window.addEventListener('resize', resizeCanvas);
 
   initMobileNav();
   initConnectPopovers();
+  initSketchesGallery();
   preloadImages();
   resizeCanvas();
   updateScrollProgress();
