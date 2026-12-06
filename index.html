@@ -249,14 +249,15 @@
         <div class="cards-carousel-grid">
           
           <!-- Card 1: Commercial Sketches -->
-          <div class="work-card">
+          <div class="work-card work-card--interactive" data-open-sketches role="button" tabindex="0" aria-label="Open Commercial Sketches gallery wall">
             <div class="card-thumb-wrap">
               <img src="card-sketch.png" alt="Commercial Sketches portrait of Chhatrapati Shivaji Maharaj" loading="lazy">
               <div class="card-overlay-gradient"></div>
+              <span class="card-gallery-badge">14 Sketches</span>
             </div>
             <div class="card-caption">
               <h3 class="card-name">Commercial Sketches</h3>
-              <button class="card-arrow-btn" aria-label="Open Commercial Sketches project">
+              <button type="button" class="card-arrow-btn" aria-label="Open Commercial Sketches project">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                   <line x1="7" y1="17" x2="17" y2="7"></line>
                   <polyline points="7 7 17 7 17 17"></polyline>
@@ -565,6 +566,87 @@
 
     </main>
 
+  </div>
+
+  <!-- Commercial Sketches Gallery Wall Overlay -->
+  <div class="sketches-gallery-overlay" id="sketches-gallery-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Commercial Sketches Gallery">
+    <div class="sketches-bg-aura" aria-hidden="true"></div>
+    <div class="sketches-theme-sweep" aria-hidden="true"></div>
+
+    <div class="sketches-gallery-shell">
+      <div class="sketches-topbar">
+        <span class="sketches-brand">KAIVALYA <span class="logo-accent">SPEAKS</span></span>
+        <div class="sketches-topbar-right">
+          <span class="sketches-counter" id="sketches-counter">01 / 14</span>
+          <button type="button" class="sketches-close-btn" id="sketches-close-btn" aria-label="Close Commercial Sketches gallery">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="sketches-header">
+        <h2 class="sketches-heading">
+          COMMERCIAL<br>
+          <span class="text-orange">SKETCHES</span>
+        </h2>
+        <p class="sketches-lead">
+          Every portrait carries a story.<br>
+          Hand-drawn graphite, ink and charcoal commissions.
+        </p>
+      </div>
+
+      <!-- 14-Frame Curated Gallery Wall (hydrated by app.js) -->
+      <div class="sketches-wall" id="sketches-wall"></div>
+
+      <div class="sketches-footer">
+        <span class="sketches-motto">MADE BY HAND &bull; MADE TO MEAN SOMETHING</span>
+        <button type="button" class="sketches-explore-btn" id="sketches-explore-btn">
+          <span>EXPLORE THE GALLERY</span>
+          <span aria-hidden="true">&#8599;</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Focus View (other sketches go black-blur / vanish behind this stage) -->
+    <div class="sketch-focus-stage" id="sketch-focus-stage" aria-hidden="true">
+      <button type="button" class="sketch-focus-close" id="sketch-focus-close" aria-label="Return to sketch wall">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="sketch-focus-viewer">
+        <button type="button" class="sketch-focus-nav sketch-focus-prev" id="sketch-focus-prev" aria-label="Previous sketch">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <figure class="sketch-focus-frame">
+          <div class="sketch-focus-mat">
+            <img id="sketch-focus-img" src="" alt="">
+          </div>
+          <figcaption class="sketch-focus-meta">
+            <div class="sketch-focus-info">
+              <span class="sketch-focus-index" id="sketch-focus-index">01 / 14</span>
+              <h3 class="sketch-focus-title" id="sketch-focus-title"></h3>
+              <p class="sketch-focus-medium" id="sketch-focus-medium"></p>
+            </div>
+            <button type="button" class="sketch-focus-back" id="sketch-focus-back">Back to Wall</button>
+          </figcaption>
+        </figure>
+
+        <button type="button" class="sketch-focus-nav sketch-focus-next" id="sketch-focus-next" aria-label="Next sketch">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
   </div>
 
   <script src="app.js"></script>
