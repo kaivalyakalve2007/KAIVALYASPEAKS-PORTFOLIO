@@ -231,61 +231,173 @@
     });
   }
 
-  const SKETCHES_DATA = [
-    { src: 'sketches/sketch-01.jpg', title: 'Bansuri Krishna', medium: 'Ink & Graphite on Paper', layout: 'portrait', row: 'top' },
-    { src: 'sketches/sketch-02.jpg', title: 'Classical Portrait Study', medium: 'Charcoal & Graphite', layout: 'portrait', row: 'top' },
-    { src: 'sketches/sketch-03.jpg', title: 'Devotional Smile', medium: 'Graphite & Charcoal Portrait', layout: 'portrait', row: 'top' },
-    { src: 'sketches/sketch-04.jpg', title: 'Shaheed Bhagat Singh', medium: 'Ink Cross-Hatching', layout: 'portrait', row: 'top' },
-    { src: 'sketches/sketch-05.jpg', title: 'Chhatrapati Shivaji Maharaj', medium: 'Graphite & Charcoal Commission', layout: 'portrait', row: 'top' },
-    { src: 'sketches/sketch-06.jpg', title: 'Dual Swans', medium: 'Charcoal & White Gel Ink', layout: 'landscape', row: 'mid' },
-    { src: 'sketches/sketch-07.jpg', title: 'Shiva', medium: 'Fine Liner Ink Sketch', layout: 'portrait', row: 'mid' },
-    { src: 'sketches/sketch-08.jpg', title: 'Sri Raghavendra Swamy', medium: 'Framed Graphite Commission', layout: 'featured', row: 'mid' },
-    { src: 'sketches/sketch-09.jpg', title: 'Noir Silhouette', medium: 'White Charcoal on Black Paper', layout: 'portrait', row: 'mid', darkMat: true },
-    { src: 'sketches/sketch-10.jpg', title: 'Gaze', medium: 'Hyper-Real Graphite Study', layout: 'landscape', row: 'mid' },
-    { src: 'sketches/sketch-11.jpg', title: 'Radiant Portrait', medium: 'Graphite Pencil on Paper', layout: 'portrait', row: 'bottom' },
-    { src: 'sketches/sketch-12.jpg', title: 'Shadow & Light', medium: 'Soft Charcoal Shade Study', layout: 'portrait', row: 'bottom' },
-    { src: 'sketches/sketch-13.jpg', title: 'Warmth in Monochrome', medium: 'High-Contrast Graphite', layout: 'portrait', row: 'bottom' },
-    { src: 'sketches/sketch-14.jpg', title: 'Hat Warrior', medium: 'Dynamic Ink Sketch', layout: 'portrait', row: 'bottom' }
-  ];
+  const GALLERIES = {
+    sketches: {
+      headingTop: 'COMMERCIAL',
+      headingAccent: 'SKETCHES',
+      leadLine1: 'Every portrait carries a story.',
+      leadLine2: 'Hand-drawn graphite, ink and charcoal commissions.',
+      motto: 'MADE BY HAND \u2022 MADE TO MEAN SOMETHING',
+      rows: [
+        {
+          rowClass: 'sketches-row--top',
+          items: [
+            { src: 'sketches/sketch-01.jpg', title: 'Bansuri Krishna', medium: 'Ink & Graphite on Paper', layout: 'portrait' },
+            { src: 'sketches/sketch-02.jpg', title: 'Classical Portrait Study', medium: 'Charcoal & Graphite', layout: 'portrait' },
+            { src: 'sketches/sketch-03.jpg', title: 'Devotional Smile', medium: 'Graphite & Charcoal Portrait', layout: 'portrait' },
+            { src: 'sketches/sketch-04.jpg', title: 'Shaheed Bhagat Singh', medium: 'Ink Cross-Hatching', layout: 'portrait' },
+            { src: 'sketches/sketch-05.jpg', title: 'Chhatrapati Shivaji Maharaj', medium: 'Graphite & Charcoal Commission', layout: 'portrait' }
+          ]
+        },
+        {
+          rowClass: 'sketches-row--mid',
+          items: [
+            { src: 'sketches/sketch-06.jpg', title: 'Dual Swans', medium: 'Charcoal & White Gel Ink', layout: 'landscape' },
+            { src: 'sketches/sketch-07.jpg', title: 'Shiva', medium: 'Fine Liner Ink Sketch', layout: 'portrait' },
+            { src: 'sketches/sketch-08.jpg', title: 'Sri Raghavendra Swamy', medium: 'Framed Graphite Commission', layout: 'featured' },
+            { src: 'sketches/sketch-09.jpg', title: 'Noir Silhouette', medium: 'White Charcoal on Black Paper', layout: 'portrait', darkMat: true },
+            { src: 'sketches/sketch-10.jpg', title: 'Gaze', medium: 'Hyper-Real Graphite Study', layout: 'landscape' }
+          ]
+        },
+        {
+          rowClass: 'sketches-row--bottom',
+          items: [
+            { src: 'sketches/sketch-11.jpg', title: 'Radiant Portrait', medium: 'Graphite Pencil on Paper', layout: 'portrait' },
+            { src: 'sketches/sketch-12.jpg', title: 'Shadow & Light', medium: 'Soft Charcoal Shade Study', layout: 'portrait' },
+            { src: 'sketches/sketch-13.jpg', title: 'Warmth in Monochrome', medium: 'High-Contrast Graphite', layout: 'portrait' },
+            { src: 'sketches/sketch-14.jpg', title: 'Hat Warrior', medium: 'Dynamic Ink Sketch', layout: 'portrait' }
+          ]
+        }
+      ]
+    },
+    photography: {
+      headingTop: 'PHOTOGRAPHY',
+      headingAccent: 'COLLECTION',
+      leadLine1: 'Moments framed in light, shadow and emotion.',
+      leadLine2: 'DSLR studies across stage, golden hour, heritage and portraits.',
+      motto: 'CAPTURED IN LIGHT \u2022 FRAMED IN TIME',
+      bands: [
+        {
+          ambience: 'stage',
+          rows: [
+            {
+              rowClass: 'sketches-row--top',
+              items: [
+                { src: 'photos/photo-01.jpg', title: 'Act I: Silence', medium: 'Stage Monologue \u2022 Spotlight', layout: 'portrait' },
+                { src: 'photos/photo-13.jpg', title: 'Under the Sunflowers', medium: 'Theatre Stage \u2022 Warm Key Light', layout: 'portrait' },
+                { src: 'photos/photo-02.jpg', title: 'Nritya', medium: 'Classical Dance \u2022 Crimson Backdrop', layout: 'featured' },
+                { src: 'photos/photo-17.jpg', title: 'Crimson Cadence', medium: 'Live Percussion \u2022 Stage Glow', layout: 'portrait' },
+                { src: 'photos/photo-03.jpg', title: 'The Cast Table', medium: 'Stage Ensemble \u2022 Tungsten Wash', layout: 'portrait' }
+              ]
+            },
+            {
+              rowClass: 'sketches-row--wide-center',
+              items: [
+                { src: 'photos/photo-18.jpg', title: 'Firodiya Karandak', medium: 'Merit Honours & Nataraj Trophy', layout: 'wide' }
+              ]
+            }
+          ]
+        },
+        {
+          ambience: 'golden',
+          rows: [
+            {
+              rowClass: 'sketches-row--top',
+              items: [
+                { src: 'photos/photo-07.jpg', title: 'Between Concrete & Coral', medium: 'Dusk Skyline \u2022 Telephoto', layout: 'portrait' },
+                { src: 'photos/photo-16.jpg', title: 'Ember Horizon', medium: 'Crimson Sunset \u2022 Silhouette', layout: 'portrait' },
+                { src: 'photos/photo-12.jpg', title: 'Adhyatma', medium: 'Temple Shikhara \u2022 Golden Clouds', layout: 'featured' },
+                { src: 'photos/photo-08.jpg', title: 'Evening Palms', medium: 'Amber Sky \u2022 Neighbourhood', layout: 'portrait' },
+                { src: 'photos/photo-14.jpg', title: 'City at First Lights', medium: 'Twilight Gradient \u2022 Horizon', layout: 'portrait' }
+              ]
+            },
+            {
+              rowClass: 'sketches-row--mid',
+              items: [
+                { src: 'photos/photo-19.jpg', title: 'Sahyadri Dusk', medium: 'Golden Cloudscape \u2022 Panorama', layout: 'landscape' },
+                { src: 'photos/photo-21.jpg', title: 'Spire & Canopy', medium: 'Dusk Silhouette \u2022 Gradient Sky', layout: 'portrait' },
+                { src: 'photos/photo-25.jpg', title: 'Blue Hour Lamps', medium: 'Twilight Mist \u2022 Streetlights', layout: 'portrait' },
+                { src: 'photos/photo-11.jpg', title: 'River of Tail-Lights', medium: 'Night Canopy \u2022 Motion Glow', layout: 'portrait' },
+                { src: 'photos/photo-26.jpg', title: 'Lantern Over Stone', medium: 'Warm Pendant \u2022 Dusk Silhouette', layout: 'landscape' }
+              ]
+            }
+          ]
+        },
+        {
+          ambience: 'heritage',
+          rows: [
+            {
+              rowClass: 'sketches-row--heritage',
+              items: [
+                { src: 'photos/photo-20.jpg', title: 'Lal Mahal Facade', medium: 'Historic Architecture \u2022 Pune', layout: 'portrait' },
+                { src: 'photos/photo-23.jpg', title: 'The Durbar Hall', medium: 'Chandelier & Arches \u2022 Wide Frame', layout: 'landscape' },
+                { src: 'photos/photo-22.jpg', title: 'Timber & Basalt', medium: 'Carved Balcony \u2022 Stonework', layout: 'portrait' }
+              ]
+            },
+            {
+              rowClass: 'sketches-row--trio',
+              items: [
+                { src: 'photos/photo-10.jpg', title: 'Morning Sheer', medium: 'Natural Window Light \u2022 Marble', layout: 'portrait' },
+                { src: 'photos/photo-24.jpg', title: 'Continental GT', medium: 'Deep Chrome & Crimson \u2022 Macro', layout: 'portrait' },
+                { src: 'photos/photo-15.jpg', title: 'Harvest Gold', medium: 'Field Study \u2022 Shallow Depth', layout: 'portrait' }
+              ]
+            }
+          ]
+        },
+        {
+          ambience: 'portraits',
+          rows: [
+            {
+              rowClass: 'sketches-row--bottom',
+              items: [
+                { src: 'photos/photo-04.jpg', title: 'Market Lanterns', medium: 'Warm Night Portrait \u2022 Bokeh', layout: 'portrait' },
+                { src: 'photos/photo-05.jpg', title: 'Market Lanterns (Mono)', medium: 'Monochrome Portrait Study', layout: 'portrait' },
+                { src: 'photos/photo-09.jpg', title: 'Mukhota', medium: 'High-Contrast Monochrome', layout: 'portrait' },
+                { src: 'photos/photo-06.jpg', title: 'A Portrait Gifted', medium: 'Candid Moment \u2022 Shraddha Kapoor', layout: 'portrait' }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  };
 
-  function initSketchesGallery() {
-    const modal = document.getElementById('sketches-gallery-modal');
-    const wall = document.getElementById('sketches-wall');
-    const counter = document.getElementById('sketches-counter');
-    const closeBtn = document.getElementById('sketches-close-btn');
-    const exploreBtn = document.getElementById('sketches-explore-btn');
-    const focusStage = document.getElementById('sketch-focus-stage');
-    const focusImg = document.getElementById('sketch-focus-img');
-    const focusIndex = document.getElementById('sketch-focus-index');
-    const focusTitle = document.getElementById('sketch-focus-title');
-    const focusMedium = document.getElementById('sketch-focus-medium');
-    const focusClose = document.getElementById('sketch-focus-close');
-    const focusBack = document.getElementById('sketch-focus-back');
-    const focusPrev = document.getElementById('sketch-focus-prev');
-    const focusNext = document.getElementById('sketch-focus-next');
-    const triggers = document.querySelectorAll('[data-open-sketches]');
+  function initCuratedGalleries() {
+    const modal = document.getElementById('gallery-modal');
+    const wall = document.getElementById('gallery-wall');
+    const counter = document.getElementById('gallery-counter');
+    const heading = document.getElementById('gallery-heading');
+    const lead = document.getElementById('gallery-lead');
+    const motto = document.getElementById('gallery-motto');
+    const closeBtn = document.getElementById('gallery-close-btn');
+    const exploreBtn = document.getElementById('gallery-explore-btn');
+    const focusStage = document.getElementById('gallery-focus-stage');
+    const focusImg = document.getElementById('gallery-focus-img');
+    const focusIndex = document.getElementById('gallery-focus-index');
+    const focusTitle = document.getElementById('gallery-focus-title');
+    const focusMedium = document.getElementById('gallery-focus-medium');
+    const focusClose = document.getElementById('gallery-focus-close');
+    const focusBack = document.getElementById('gallery-focus-back');
+    const focusPrev = document.getElementById('gallery-focus-prev');
+    const focusNext = document.getElementById('gallery-focus-next');
+    const triggers = document.querySelectorAll('[data-open-gallery]');
 
     if (!modal || !wall || !triggers.length) return;
 
-    const total = SKETCHES_DATA.length;
-    const formatNum = (idx) => `${String(idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+    let currentItems = [];
     let activeIndex = 0;
 
-    const rows = {
-      top: document.createElement('div'),
-      mid: document.createElement('div'),
-      bottom: document.createElement('div')
+    const formatNum = (idx) => {
+      const total = currentItems.length;
+      return `${String(idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
     };
-    rows.top.className = 'sketches-row sketches-row--top';
-    rows.mid.className = 'sketches-row sketches-row--mid';
-    rows.bottom.className = 'sketches-row sketches-row--bottom';
 
-    SKETCHES_DATA.forEach((item, index) => {
+    function createFrameCard(item, index) {
       const card = document.createElement('button');
       card.type = 'button';
       card.className = `sketch-frame-card sketch-frame-card--${item.layout}${item.darkMat ? ' sketch-frame-card--dark-mat' : ''}`;
-      card.style.setProperty('--stagger', String(index));
-      card.setAttribute('aria-label', `View ${item.title} (${index + 1} of ${total})`);
+      card.style.setProperty('--stagger', String(Math.min(index, 18)));
+      card.setAttribute('aria-label', `View ${item.title} (${index + 1} of ${currentItems.length})`);
 
       const mat = document.createElement('div');
       mat.className = 'sketch-frame-mat';
@@ -329,14 +441,62 @@
       card.addEventListener('focus', updateCounter);
       card.addEventListener('click', () => openFocus(index));
 
-      rows[item.row].appendChild(card);
-    });
+      return card;
+    }
 
-    wall.append(rows.top, rows.mid, rows.bottom);
+    function renderRow(rowSpec) {
+      const rowEl = document.createElement('div');
+      rowEl.className = `sketches-row ${rowSpec.rowClass}`;
+      rowSpec.items.forEach((item) => {
+        const globalIdx = currentItems.length;
+        currentItems.push(item);
+        rowEl.appendChild(createFrameCard(item, globalIdx));
+      });
+      return rowEl;
+    }
 
-    function showSketch(index) {
-      activeIndex = (index + total) % total;
-      const item = SKETCHES_DATA[activeIndex];
+    function buildGallery(mode) {
+      const config = GALLERIES[mode] || GALLERIES.sketches;
+      modal.setAttribute('data-mode', mode);
+      modal.setAttribute('aria-label', `${config.headingTop} ${config.headingAccent}`);
+
+      if (heading) {
+        heading.textContent = '';
+        heading.append(document.createTextNode(config.headingTop), document.createElement('br'));
+        const accentSpan = document.createElement('span');
+        accentSpan.className = 'text-orange';
+        accentSpan.textContent = config.headingAccent;
+        heading.appendChild(accentSpan);
+      }
+      if (lead) {
+        lead.textContent = '';
+        lead.append(
+          document.createTextNode(config.leadLine1),
+          document.createElement('br'),
+          document.createTextNode(config.leadLine2)
+        );
+      }
+      if (motto) motto.textContent = config.motto;
+
+      wall.textContent = '';
+      currentItems = [];
+
+      if (config.bands) {
+        config.bands.forEach((band) => {
+          const bandEl = document.createElement('div');
+          bandEl.className = `photo-ambience-band photo-ambience-band--${band.ambience}`;
+          band.rows.forEach((rowSpec) => bandEl.appendChild(renderRow(rowSpec)));
+          wall.appendChild(bandEl);
+        });
+      } else if (config.rows) {
+        config.rows.forEach((rowSpec) => wall.appendChild(renderRow(rowSpec)));
+      }
+    }
+
+    function showWork(index) {
+      if (!currentItems.length) return;
+      activeIndex = (index + currentItems.length) % currentItems.length;
+      const item = currentItems[activeIndex];
       const label = formatNum(activeIndex);
       if (focusImg) {
         focusImg.src = item.src;
@@ -349,7 +509,7 @@
     }
 
     function openFocus(index) {
-      showSketch(index);
+      showWork(index);
       modal.classList.add('is-focused');
       if (focusStage) focusStage.setAttribute('aria-hidden', 'false');
     }
@@ -359,8 +519,9 @@
       if (focusStage) focusStage.setAttribute('aria-hidden', 'true');
     }
 
-    function openGallery() {
+    function openGallery(mode) {
       closeFocus();
+      buildGallery(mode);
       if (counter) counter.textContent = formatNum(0);
       modal.scrollTop = 0;
       modal.classList.remove('is-open');
@@ -378,14 +539,15 @@
     }
 
     triggers.forEach((trigger) => {
+      const mode = trigger.getAttribute('data-open-gallery');
       trigger.addEventListener('click', (event) => {
         event.preventDefault();
-        openGallery();
+        openGallery(mode);
       });
       trigger.addEventListener('keydown', (event) => {
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
-          openGallery();
+          openGallery(mode);
         }
       });
     });
@@ -394,8 +556,8 @@
     if (exploreBtn) exploreBtn.addEventListener('click', () => openFocus(0));
     if (focusClose) focusClose.addEventListener('click', closeFocus);
     if (focusBack) focusBack.addEventListener('click', closeFocus);
-    if (focusPrev) focusPrev.addEventListener('click', () => showSketch(activeIndex - 1));
-    if (focusNext) focusNext.addEventListener('click', () => showSketch(activeIndex + 1));
+    if (focusPrev) focusPrev.addEventListener('click', () => showWork(activeIndex - 1));
+    if (focusNext) focusNext.addEventListener('click', () => showWork(activeIndex + 1));
 
     if (focusStage) {
       focusStage.addEventListener('click', (event) => {
@@ -411,7 +573,7 @@
       focusStage.addEventListener('touchend', (event) => {
         const deltaX = event.changedTouches[0].clientX - touchStartX;
         if (Math.abs(deltaX) > 48) {
-          showSketch(deltaX > 0 ? activeIndex - 1 : activeIndex + 1);
+          showWork(deltaX > 0 ? activeIndex - 1 : activeIndex + 1);
         }
       }, { passive: true });
     }
@@ -425,8 +587,8 @@
           closeGallery();
         }
       } else if (modal.classList.contains('is-focused')) {
-        if (event.key === 'ArrowLeft') showSketch(activeIndex - 1);
-        if (event.key === 'ArrowRight') showSketch(activeIndex + 1);
+        if (event.key === 'ArrowLeft') showWork(activeIndex - 1);
+        if (event.key === 'ArrowRight') showWork(activeIndex + 1);
       }
     });
   }
@@ -436,7 +598,7 @@
 
   initMobileNav();
   initConnectPopovers();
-  initSketchesGallery();
+  initCuratedGalleries();
   preloadImages();
   resizeCanvas();
   updateScrollProgress();
